@@ -1,32 +1,20 @@
-import os
+# -*- coding: utf-8 -*-
+"""Script to download all the pmcids for table parsing.
 
-from Bio import Entrez
+Authors:
+    Fangzhou Li - fzli@ucdavis.edu
 
-Entrez.email = 'fzli@ucdavis.edu'
+Todo:
+    * None.
+
+"""
+import pandas as pd
 
 
 if __name__ == '__main__':
-    search_query = "((food) OR (fruit) OR (vegetable)) AND ((chemical) OR " \
-        "(compound) OR (molecule) OR (nutrient))"
-
-    pmcids = []
-    while True:
-        retstart = len(pmcids)
-        with Entrez.esearch(
-                db='pmc',
-                term=search_query,
-                retstart=retstart,
-                retmax=10000,
-                usehistory='y',
-                ) as h:
-            record = Entrez.read(h)
-            pmcids += record['IdList']
-            if int(record['Count']) <= len(pmcids):
-                break
-        print(
-            f"Retrieving PMCIDs: {len(pmcids)}/{record['Count']}",
-            end='\r')
-    print()
+    data = pd.read_csv("data/evidence.txt", sep='\t', low_memory=False)
+    pmcids = data['pmcid'].dropna().unique()
+    pmcids = [x.split('PMC')[-1] for x in pmcids]
 
     with open("outputs/data_processing/pmcids.txt", 'w') as f:
         f.write('\n'.join(pmcids))
