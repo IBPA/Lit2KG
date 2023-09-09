@@ -52,12 +52,12 @@ def create_synonym_files(save_to):
                                           save_to,
                                           from_cid,
                                           to_cid)
-                progress_bar.update(1)
-                progress_bar.set_description(
-                    f"Gathering synonyms for cid {from_cid} - {to_cid}")
                 # next 500,000 compounds
                 from_cid = to_cid + 1
                 to_cid = to_cid + CID_RANGE_DIVISOR
+                progress_bar.update(1)
+                progress_bar.set_description(
+                    f"Gathering synonyms for cid {from_cid} - {to_cid}")
                 synonym_dict = defaultdict(list)
             synonym_dict[cid].append(synonym.strip())
             line = f.readline()
