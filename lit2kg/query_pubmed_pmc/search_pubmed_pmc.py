@@ -45,13 +45,11 @@ ALLOWED_SECTIONS = [
     'ABSTRACT',
     'RESULTS',
     'DISCUSS',
-    'FIG',
 ]
 
 ALLOWED_TYPES = [
     'abstract',
     'paragraph',
-    'fig_caption',
 ]
 
 
