@@ -1,23 +1,14 @@
-"""
-TODO
-1. README file
-2. Ask user to set the API key for e-utils
-"""
-
 import argparse
 from ast import literal_eval
 from functools import partial
 from glob import glob
 from itertools import islice
 import json
-from multiprocessing import Pool, cpu_count, shared_memory, Array, RawArray
+from multiprocessing import Pool, cpu_count
 import os
 from pathlib import Path
-import random
-import requests
 import subprocess
 import sys
-import tarfile
 import time
 
 from thefuzz import fuzz
@@ -33,8 +24,6 @@ DEFAULT_FILEPATH_BIOC_PMC = '../../data/BioC-PMC'
 DEFAULT_FILEPATH_CHEMICAL_NAMES = '../../lit2kg/food_chem_parser/outputs/synonyms'
 DEFAULT_FILEPATH_FOOD_NAMES = '../../data/FoodAtlas/translated_food_terms.txt'
 DEFAULT_FILTERED_SENTENCES_FILEPATH = '../../outputs/text_parser/filtered_sentences/result_{i}.tsv'
-DEFAULT_CHEM_FILTERED_SENTENCES_FILEPATH = '../../outputs/text_parser/chem_filtered_sentences/result_{i}.tsv'
-# QUERY_TEMPLATE = '{food} AND ((chemical) OR (compound) OR (molecule) OR (nutrient) OR (metabolite))'
 QUERY_TEMPLATE = '{food} AND ((compound) OR (nutrient))'
 
 ALLOWED_SECTIONS = [
