@@ -3,6 +3,11 @@
 Project template repository
 
 ## How to Use
+### Create conda environment
+```
+conda create -n Lit2KG python=3.8
+conda activate Lit2KG
+```
 
 ### food\_chem\_parser
 
