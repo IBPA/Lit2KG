@@ -6,6 +6,7 @@ import time
 import glob
 from collections import defaultdict
 from typing import Union
+from typing import List
 
 
 class FoodChemParser:
@@ -31,7 +32,7 @@ class FoodChemParser:
 
         return max(cid_upper_limits)
 
-    def get_cid_range_dict_by_cid(self, CIDs: list[str]) -> dict:
+    def get_cid_range_dict_by_cid(self, CIDs: List[str]) -> dict:
         range_dict = defaultdict(list)
         for cid in CIDs:
             cid_int = int(cid)
@@ -55,10 +56,10 @@ class FoodChemParser:
 
         return range_dict
 
-    def get_synonym_dict_by_cid(self, CID: Union[list[str], str],
+    def get_synonym_dict_by_cid(self, CID: Union[List[str], str],
                                 use_local=True,
                                 save_to="./outputs/request_synonyms.json"
-                                ) -> list[str]:
+                                ) -> List[str]:
         results = {}
         searchable_cids = []
         cid_list = CID
@@ -104,10 +105,10 @@ class FoodChemParser:
 
         return results
 
-    def get_mesh_entry_terms_by_cid(CID: str) -> list[str]:
+    def get_mesh_entry_terms_by_cid(CID: str) -> List[str]:
         pass
 
-    def get_mesh_id_by_cid(CID: str) -> list[str]:
+    def get_mesh_id_by_cid(CID: str) -> List[str]:
         pass
 
     def get_IUPAC_name_by_cid(CID: str) -> str:
@@ -119,5 +120,5 @@ class FoodChemParser:
     def get_InchIKey_by_cid(CID: str) -> str:
         pass
 
-    def get_other_identifiers_by_cid(CID: str) -> list[str]:
+    def get_other_identifiers_by_cid(CID: str) -> List[str]:
         pass
