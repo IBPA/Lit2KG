@@ -22,7 +22,7 @@ df_new = pd.DataFrame(rows)
 df_new.to_csv(
     './FoodAtlas/v1/annotated_with_concentration_lit2kgv1_added.csv', index=False)
 df_new_to_query = df_new['sentence']
-df_new_to_query.to_csv('to_query_with_concentration.tsv',
+df_new_to_query.to_csv('./FoodAtlas/v1/to_query_with_concentration.tsv',
                        sep='\t', index=False)
 
 # file 2
