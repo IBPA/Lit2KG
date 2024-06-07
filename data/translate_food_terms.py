@@ -146,13 +146,14 @@ def new_helper(s):
 
 df = pd.read_csv('./FoodAtlas/food_terms.txt', sep='\t', keep_default_na=False)
 queries = sorted(set(df['query'].tolist()))
+email = input('Enter your Entrez email: ')
 translated_data = []
 for query in tqdm(queries):
     raw_translation = []
     translation = []
     for db in ['pubmed', 'pmc']:
         popen_args = ('esearch', '-db', db, '-translate',
-                      '-query', query, '-email', 'jyoun@ucdavis.edu')
+                      '-query', query, '-email', email)
         result = subprocess.check_output(popen_args).decode('utf-8')[:-1]
         print(result)
         raw_translation.append(result)
