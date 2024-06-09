@@ -10,6 +10,7 @@ conda activate Lit2KG
 ```
 
 ### food\_chem\_parser
+#### TODO - replace with new FoodAtlas chemical synonyms, don't use PubChem
 
 ### query\_pubmed\_pmc
 
