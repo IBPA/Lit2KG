@@ -155,15 +155,18 @@ for query in tqdm(queries):
         popen_args = ('esearch', '-db', db, '-translate',
                       '-query', query, '-email', email)
         result = subprocess.check_output(popen_args).decode('utf-8')[:-1]
-        print(result)
+        print(f"Result: {result}")
         raw_translation.append(result)
         result = remove_square_bracket(result)
+        print(f"Removed square bracket: {result}")
         result = new_helper(result)
+        print(f"New helper: {result}")
         result = helper(result)
+        print(f"Helper: {result}")
         translation.extend(result)
 
     translation = sorted(set(translation))
-    print(translation)
+    print(f"Translation: {translation}")
     print()
 
     translated_data.append([query, raw_translation, translation])
