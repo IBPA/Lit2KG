@@ -7,6 +7,7 @@ Project template repository
 ```
 conda create -n Lit2KG python=3.8
 conda activate Lit2KG
+pip install -r requirements.txt
 ```
 
 ### food\_chem\_parser
