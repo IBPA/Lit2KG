@@ -17,3 +17,5 @@ export NCBI_API_KEY=unique_api_key
 4. Run code
 
 python search_pubmed_pmc.py --query=../../data/FoodAtlas/food_terms.txt
+
+Make sure to use --query_type=food_chem or --query_type=food_disease

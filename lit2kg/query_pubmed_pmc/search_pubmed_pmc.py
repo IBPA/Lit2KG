@@ -12,7 +12,7 @@ import sys
 import time
 
 from thefuzz import fuzz
-from nltk.tokenize.punkt import  PunktSentenceTokenizer
+from nltk.tokenize.punkt import PunktSentenceTokenizer
 import numpy as np
 import pandas as pd
 from tqdm import tqdm
@@ -25,6 +25,7 @@ DEFAULT_FILEPATH_CHEMICAL_NAMES = '../../lit2kg/food_chem_parser/outputs/synonym
 DEFAULT_FILEPATH_FOOD_NAMES = '../../data/FoodAtlas/translated_food_terms.txt'
 DEFAULT_FILTERED_SENTENCES_FILEPATH = '../../outputs/text_parser/filtered_sentences/result_{i}.tsv'
 QUERY_TEMPLATE = '{food} AND ((compound) OR (nutrient))'
+QUERY_TEMPLATE_FD = '{food} AND disease'
 
 ALLOWED_SECTIONS = [
     'INTRO',
@@ -103,6 +104,13 @@ def parse_argument() -> argparse.Namespace:
         help=f'Filepath to save the results (Default: {DEFAULT_FILTERED_SENTENCES_FILEPATH}).',
     )
 
+    parser.add_argument(
+        '--query_type',
+        type=str,
+        default='food_chem',
+        help='Type of query to search. (food_chem, food_disease)',
+    )
+
     return parser.parse_args()
 
 
@@ -142,6 +150,8 @@ def get_pmcid_pmid_mapping(filepath='../../data/NCBI/PMC-ids.csv'):
     return pmcid_pmid_dict, pmid_pmcid_dict
 
 # (pmid,pmcid): [queries]
+
+
 def load_data(filepath, pmcid_pmid_dict, pmid_pmcid_dict):
     print(f'Loading data from {filepath}...')
 
@@ -310,10 +320,17 @@ def get_filtered_sentences(sentence_tokenizer, filepath_BioC_PMC, foods_trans_di
 
 def main():
     args = parse_argument()
+    query_template_dict = {
+        'food_chem': QUERY_TEMPLATE,
+        'food_disease': QUERY_TEMPLATE_FD,
+    }
 
     pmcid_pmid_dict, pmid_pmcid_dict = get_pmcid_pmid_mapping()
 
-    Path(args.query_uid_results_filepath).parent.mkdir(exist_ok=True, parents=True)
+    Path(args.query_uid_results_filepath).parent.mkdir(
+        exist_ok=True, parents=True)
+    Path(args.filtered_sentences_filepath).parent.mkdir(
+        exist_ok=True, parents=True)
     data, previous_queries = load_data(
         args.query_uid_results_filepath,
         pmcid_pmid_dict=pmcid_pmid_dict,
@@ -338,17 +355,22 @@ def main():
         # iterate over pmc or pubmed or both
         for db in ['pubmed', 'pmc']:
             try:
-                esearch_args = ('esearch', '-db', db, '-query', QUERY_TEMPLATE.format(food=q), '-email', args.email)
-                esearch = subprocess.Popen(esearch_args, stdout=subprocess.PIPE)
-                efetch_args = ('efetch', '-format', 'uid', '-email', args.email)
-                result = subprocess.check_output(efetch_args, stdin=esearch.stdout, text=True)
+                esearch_args = ('esearch', '-db', db, '-query',
+                                query_template_dict[args.query_type].format(food=q), '-email', args.email)
+                esearch = subprocess.Popen(
+                    esearch_args, stdout=subprocess.PIPE)
+                efetch_args = ('efetch', '-format', 'uid',
+                               '-email', args.email)
+                result = subprocess.check_output(
+                    efetch_args, stdin=esearch.stdout, text=True)
                 esearch.wait()
             except Exception as e:
                 print(f'Exception occured while processing {q}!')
                 print(e)
                 continue
 
-            ids = [f'PMC{id}' if db == 'pmc' else id for id in result.rstrip().split('\n')]
+            ids = [f'PMC{id}' if db ==
+                   'pmc' else id for id in result.rstrip().split('\n')]
 
             for id in ids:
                 if db == 'pmc':
@@ -372,6 +394,7 @@ def main():
 
         if idx % args.save_every == 0:
             save_data(data, args.query_uid_results_filepath)
+            break
 
         time.sleep(0.33)
 
@@ -385,7 +408,8 @@ def main():
     foods_trans_dict = get_all_foods(args.filepath_food_names)
 
     print('Loading query results...')
-    df = pd.read_csv('../../outputs/text_parser/query_uid_results.tsv', sep='\t', dtype=str, keep_default_na=False)
+    df = pd.read_csv('../../outputs/text_parser/query_uid_results.tsv',
+                     sep='\t', dtype=str, keep_default_na=False)
     df['key'] = tuple(zip(df['pmid'], df['pmcid']))
     df['queries'] = df['queries'].apply(literal_eval)
     data = dict(zip(df['key'], df['queries']))
