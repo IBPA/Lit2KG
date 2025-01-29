@@ -152,6 +152,7 @@ for query in tqdm(queries):
     raw_translation = []
     translation = []
     for db in ['pubmed', 'pmc']:
+        print(f"Query: {query}")
         popen_args = ('esearch', '-db', db, '-translate',
                       '-query', query, '-email', email)
         result = subprocess.check_output(popen_args).decode('utf-8')[:-1]
